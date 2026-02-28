@@ -2,6 +2,14 @@
 
 Reading HashiCorp Vault secrets into a Python dict via AppRole.
 
+## Running Vault (Development)
+
+```bash
+docker run --cap-add=IPC_LOCK -e 'VAULT_DEV_ROOT_TOKEN_ID=root' -p 8200:8200 hashicorp/vault
+```
+
+This starts Vault in dev mode with root token `root` accessible at `http://localhost:8200`.
+
 ## Setup (Vault Admin)
 
 1. Enable AppRole and create a role:
