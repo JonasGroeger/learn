@@ -15,16 +15,16 @@ This starts Vault in dev mode with root token `root` accessible at `http://local
 1. Enable AppRole and create a role:
    ```bash
    vault auth enable approle
-   vault write auth/approle/role/<team>.<app>.<env> \
-     token_policies="<team>.<app>.<env>" \
+   vault write auth/approle/role/<role-name> \
+     token_policies="<policies>" \
      token_ttl=5m \
      token_max_ttl=1h
    ```
 
 2. Fetch credentials and hand them to the user:
    ```bash
-   vault read auth/approle/role/<team>.<app>.<env>/role-id
-   vault write -f auth/approle/role/<team>.<app>.<env>/secret-id
+   vault read auth/approle/role/<role-name>/role-id
+   vault write -f auth/approle/role/<role-name>/secret-id
    ```
 
 ## Setup (Vault User)
