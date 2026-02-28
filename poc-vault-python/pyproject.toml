@@ -1,0 +1,26 @@
+[project]
+name = "vault-poc"
+version = "0.1.0"
+description = "PoC: Python / HashiCorp Vault integration via AppRole"
+requires-python = ">=3.14"
+dependencies = [
+    "hvac>=2.4.0",
+]
+
+[project.scripts]
+vault-poc = "vault_poc.main:main"
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.4",
+]
